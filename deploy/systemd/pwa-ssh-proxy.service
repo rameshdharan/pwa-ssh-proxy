@@ -1,0 +1,29 @@
+[Unit]
+Description=PWA SSH Proxy Daemon
+Documentation=https://github.com/rameshdharan/pwa-ssh-proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pwa-ssh-proxy
+Group=pwa-ssh-proxy
+ExecStart=/usr/local/bin/pwa-ssh-proxy -config /etc/pwa-ssh-proxy/config.yaml
+Restart=on-failure
+RestartSec=3s
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/etc/pwa-ssh-proxy
+AmbientCapabilities=
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

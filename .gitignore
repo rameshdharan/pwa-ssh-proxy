@@ -1,0 +1,8 @@
+bin/
+web/node_modules/
+internal/webui/dist/*
+!internal/webui/dist/.gitkeep
+*.p8
+config.yaml
+acl.txt
+.DS_Store

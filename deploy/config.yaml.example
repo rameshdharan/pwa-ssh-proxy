@@ -1,0 +1,65 @@
+# Example configuration for pwa-ssh-proxy
+# Copy to /etc/pwa-ssh-proxy/config.yaml (chmod 600)
+
+server:
+  # Bind to loopback so traffic enters only via cloudflared / reverse proxy
+  listen: "127.0.0.1:8080"
+
+  # Configurable public hostname served by your Cloudflare Tunnel.
+  # Used for OIDC callback URLs, WebSocket Origin validation, and Secure cookies.
+  hostname: "ssh.example.com"
+
+  # Optional explicit public URL override (defaults to https://<hostname>)
+  # public_url: "https://ssh.example.com"
+
+  # Trust X-Forwarded-Proto / proxy headers from cloudflared
+  trust_proxy: true
+
+  # Optional extra allowed WebSocket origins
+  allowed_origins: []
+
+auth:
+  # Strongly recommended: 64-char hex secret so sessions persist across daemon restarts.
+  # Generate with: openssl rand -hex 32
+  session_secret: "replace-with-64-char-random-hex-secret"
+  session_ttl: "24h"
+
+  # Built-in token/passphrase authentication (set either plaintext token OR token_bcrypt).
+  # Generate bcrypt hash with: pwa-ssh-proxy -hash-passphrase 'your-strong-passphrase'
+  # token: ""
+  token_bcrypt: ""
+
+  # Server-side identity ACL text file (automatically reloaded on edit without restarting).
+  acl_file: "/etc/pwa-ssh-proxy/acl.txt"
+
+  # Google OpenID Connect
+  # Authorized redirect URI in Google Cloud Console:
+  #   https://<hostname>/api/auth/oidc/google/callback
+  google:
+    enabled: false
+    client_id: ""
+    client_secret: ""
+
+  # Sign in with Apple (OIDC)
+  # Return URL in Apple Developer Services ID config:
+  #   https://<hostname>/api/auth/oidc/apple/callback
+  apple:
+    enabled: false
+    client_id: ""         # Apple Services ID, e.g. com.example.ssh.web
+    team_id: ""           # 10-character Apple Developer Team ID
+    key_id: ""            # 10-character Key ID for your .p8 Sign in with Apple key
+    private_key_file: ""  # Path to AuthKey_XXXXXXXXXX.p8
+
+ssh:
+  dial_timeout: "15s"
+  handshake_timeout: "20s"
+  keepalive_interval: "30s"
+  max_sessions_per_user: 16
+  max_jump_hops: 5
+
+  # Optional CIDR denylist (e.g. block cloud instance metadata endpoints)
+  blocked_cidrs:
+    - "169.254.169.254/32"
+
+  # Leave empty to allow SSH to arbitrary hostnames (default), or restrict with hostnames / *.domain / CIDRs
+  allowed_hosts: []

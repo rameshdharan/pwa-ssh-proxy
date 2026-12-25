@@ -1,0 +1,19 @@
+# pwa-ssh-proxy Server-Side Identity ACL
+# One entry per line. Blank lines and comments starting with # are ignored.
+# Changes are automatically reloaded on save without restarting the daemon.
+#
+# Supported formats:
+#   google:alice@example.com              # Verified Google email
+#   apple:bob@icloud.com                  # Verified Apple ID email (or Private Relay email)
+#   apple:sub:001234.abcdef123456.7890    # Exact Apple OIDC subject identifier
+#   google:sub:108294729184729184729      # Exact Google OIDC subject identifier
+#   email:carol@example.com               # Verified email from any enabled OIDC provider
+#   carol@example.com                     # Shorthand for email:carol@example.com
+#   google:*@mycompany.com                # Any verified Google user on a domain
+#   *@mycompany.com                       # Any verified OIDC user on a domain
+#   token                                 # Permit built-in access token / passphrase login
+
+# Example entries:
+# google:you@gmail.com
+# apple:you@icloud.com
+token
